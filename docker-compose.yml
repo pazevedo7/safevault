@@ -1,0 +1,19 @@
+services:
+
+  postgres:
+    image: postgres:17
+    container_name: safevault-postgres
+
+    environment:
+      POSTGRES_DB: safevault
+      POSTGRES_USER: safevault
+      POSTGRES_PASSWORD: safevault
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - safevault_postgres_data:/var/lib/postgresql/data
+
+volumes:
+  safevault_postgres_data:

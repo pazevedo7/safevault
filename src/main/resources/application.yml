@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: safevault
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/safevault
+    username: safevault
+    password: safevault
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+
+    properties:
+      hibernate:
+        format_sql: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
