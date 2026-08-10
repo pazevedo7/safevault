@@ -2,6 +2,7 @@ package com.azevedo.safevault.common.exception;
 
 import com.azevedo.safevault.auth.exception.InvalidCredentialsException;
 import com.azevedo.safevault.user.exception.EmailAlreadyExistsException;
+import com.azevedo.safevault.user.exception.UserNotFoundException;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
@@ -89,6 +90,26 @@ public class GlobalExceptionHandler {
 
 		return ResponseEntity
 				.status(HttpStatus.UNAUTHORIZED)
+				.body(problem);
+	}
+
+	@ExceptionHandler(UserNotFoundException.class)
+	public ResponseEntity<ProblemDetail> handleUserNotFound(
+			UserNotFoundException exception,
+			HttpServletRequest request
+	) {
+
+		ProblemDetail problem = ProblemDetail.forStatusAndDetail(
+				HttpStatus.NOT_FOUND,
+				exception.getMessage()
+		);
+
+		problem.setTitle("User not found");
+		problem.setProperty("timestamp", Instant.now());
+		problem.setProperty("path", request.getRequestURI());
+
+		return ResponseEntity
+				.status(HttpStatus.NOT_FOUND)
 				.body(problem);
 	}
 }
