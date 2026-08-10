@@ -1,5 +1,6 @@
 package com.azevedo.safevault.common.exception;
 
+import com.azevedo.safevault.auth.exception.InvalidCredentialsException;
 import com.azevedo.safevault.user.exception.EmailAlreadyExistsException;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
@@ -65,6 +66,29 @@ public class GlobalExceptionHandler {
 
 		return ResponseEntity
 				.badRequest()
+				.body(problem);
+	}
+
+	@ExceptionHandler(InvalidCredentialsException.class)
+	public ResponseEntity<ProblemDetail> handleInvalidCredentials(
+			InvalidCredentialsException exception,
+			HttpServletRequest request
+	) {
+
+		ProblemDetail problem = ProblemDetail.forStatusAndDetail(
+				HttpStatus.UNAUTHORIZED,
+				exception.getMessage()
+		);
+
+		problem.setTitle("Authentication failed");
+		problem.setProperty("timestamp", Instant.now());
+		problem.setProperty(
+				"path",
+				request.getRequestURI()
+		);
+
+		return ResponseEntity
+				.status(HttpStatus.UNAUTHORIZED)
 				.body(problem);
 	}
 }

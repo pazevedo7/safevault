@@ -1,5 +1,7 @@
 package com.azevedo.safevault.auth;
 
+import com.azevedo.safevault.auth.dto.LoginRequest;
+import com.azevedo.safevault.auth.dto.LoginResponse;
 import com.azevedo.safevault.auth.dto.RegisterRequest;
 import com.azevedo.safevault.auth.dto.RegisterResponse;
 import jakarta.validation.Valid;
@@ -20,5 +22,12 @@ public class AuthController {
 			@Valid @RequestBody RegisterRequest request
 	) {
 		return authService.register(request);
+	}
+
+	@PostMapping("/login")
+	public LoginResponse login(
+			@Valid @RequestBody LoginRequest request
+	) {
+		return authService.login(request);
 	}
 }
